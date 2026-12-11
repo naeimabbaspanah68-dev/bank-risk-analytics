@@ -40,5 +40,8 @@ Python · pandas · matplotlib · Jupyter · Git & GitHub
 - [ ] Interactive dashboard with Streamlit
 
 ## 👤 Author
-**Naeim Abbas Panah** — MSc in Banking, financial inspector
-ORCID: [0000-0001-8098-8386](https://orcid.org/0000-0001-8098-8386)
+**Naeim Abbas Panah**
+- 🎓 MSc in Banking, Allameh Tabataba'i University
+- 💼 Professional background in banking and financial analysis
+- 📈 Research interests: financial stability, banking risk, behavioral economics
+- 🔗 ORCID: [0000-0001-8098-8386](https://orcid.org/0000-0001-8098-8386)
