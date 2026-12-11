@@ -26,6 +26,8 @@ A hands-on data science project analysing the financial health and risk of banks
 | `notebooks/01_pandas_basics.ipynb` | DataFrames, filtering, sorting, new columns |
 | `notebooks/02_pandas_panel.ipynb` | Panel data, `groupby`, missing values |
 | `notebooks/03_visualization.ipynb` | Line, bar and scatter charts with matplotlib |
+| `notebooks/04_econometrics.ipynb` | OLS regression and fixed effects with statsmodels |
+| `notebooks/05_panel_models.ipynb` | Panel models (Pooled, FE, RE), Hausman test, clustered SE |
 | `figures/` | Saved charts |
 
 ## 🛠️ Tools
@@ -35,7 +37,7 @@ Python · pandas · matplotlib · Jupyter · Git & GitHub
 - [x] Python fundamentals
 - [x] Data wrangling with pandas
 - [x] Data visualization
-- [ ] Econometrics with statsmodels (panel regression)
+- [x] Econometrics with statsmodels (panel regression)
 - [ ] Machine learning: credit risk model with scikit-learn
 - [ ] Interactive dashboard with Streamlit
 
