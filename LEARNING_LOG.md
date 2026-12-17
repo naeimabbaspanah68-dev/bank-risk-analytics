@@ -83,6 +83,35 @@ A record of what I learned while building this project — concepts, mistakes, a
 - Used `X` instead of `X_cs` in the split: a silent bug that would have trained a 3-feature model under a 1-feature name. Checking `.shape` catches this.
 - Forgot `[:, 1]` after `predict_proba` → shape (1250, 2) error.
 
+**Part D — all features:** `drop` (ID and target), `pd.get_dummies(..., drop_first=True)` for text columns, `StandardScaler` (fit on train only), standardized coefficients. AUC rose only from 0.854 to 0.860.
+
+- Without scaling, logistic regression gave a `ConvergenceWarning`; the warning itself suggested scaling the data.
+- The dropped (reference) category is the first one **alphabetically**, and other categories are read relative to it.
+
+**Practice exercise (outside the repo):** I repeated the whole lesson on a new dataset (3,000 credit-card customers) with my own variable names. The model never predicted a default at the 0.5 threshold (maximum probability 0.47), so accuracy equalled the "always no default" model exactly; AUC (0.74) showed the model had still learned something.
+
+## Lesson 8 — Decision trees and random forest (`07_decision_tree_random_forest.ipynb`)
+
+**Learned:** how a decision tree chooses its own questions (Gini impurity), `max_depth`, drawing a tree with `plot_tree`, overfitting (train vs test AUC), random forest (bootstrap samples + random features per split, averaged), `n_estimators`, `min_samples_leaf`, `feature_importances_`, several ROC curves on one chart (`plt.subplots`, `ax=`).
+
+**Results (test AUC):** logistic regression 0.860 · tuned random forest 0.849 · tree depth 3 0.795 · deep tree 0.618.
+
+**Key insights:**
+
+- A deep tree memorised the training data: train AUC = 1.0, test AUC = 0.62. **Never judge a model on its training data.**
+- Averaging 300 overfitted trees gave test AUC 0.83; 3,000 trees added only 0.005 (diminishing returns, 10× slower).
+- Restricting the model (`min_samples_leaf=20`) lowered train AUC (1.0 → 0.92) but raised test AUC (0.83 → 0.85).
+- A more complex model is not automatically better: logistic regression is a strong baseline when relationships are smooth.
+- Feature importance has no sign (direction) and tends to understate binary variables such as collateral.
+
+**Bugs caught:**
+
+- `plt(...)` instead of `plt.title(...)` → `TypeError: 'module' object is not callable`.
+- `plt.titel` → `AttributeError` (spelling).
+- `plt.xlabel` instead of `plt.ylabel`: no error, but the x-axis label was silently replaced. Always look at the output.
+- Assigned the test data to `X_train_sc` → `ValueError: inconsistent numbers of samples: [1250, 3750]`.
+- A forgotten `savefig` line was caught by checking the changed files before committing.
+
 ---
 
 ## 🐞 Error types I have learned to read
@@ -97,6 +126,9 @@ A record of what I learned while building this project — concepts, mistakes, a
 | `ValueError` | invalid / missing argument | `scatter` without `y` |
 | `FileNotFoundError` | wrong path | folder in the wrong place |
 | `ModuleNotFoundError` | library not found | wrong name or not installed |
+| `TypeError: 'module' object is not callable` | called a library instead of one of its functions | `plt("...")` instead of `plt.title("...")` |
+| `ValueError: inconsistent numbers of samples` | X and y have different row counts | train and test data mixed up |
+| `ConvergenceWarning` (warning, not error) | model did not finish optimising | unscaled features |
 
 **Reading tracebacks:** look at the first arrow in *my* code and the last line of the message.
 
@@ -105,5 +137,7 @@ A record of what I learned while building this project — concepts, mistakes, a
 ## ⏭️ Next steps
 
 - [ ] Full econometrics review (theory and math) — `econometrics_review/`
-- [ ] Machine learning: credit risk model with scikit-learn
+- [x] Machine learning: credit risk model with scikit-learn
+- [x] Tree-based models: decision tree and random forest
+- [ ] Cross-validation, gradient boosting (XGBoost / LightGBM) and SHAP
 - [ ] Interactive dashboard with Streamlit

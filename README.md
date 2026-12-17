@@ -30,6 +30,31 @@ A hands-on data science project analysing the financial health and risk of banks
 - A logistic regression with three borrower features reaches **AUC = 0.854** (Gini = 0.71); credit score alone reaches AUC = 0.746.
 - Accuracy is misleading on imbalanced data: a model that always predicts "no default" scores 86.9%, almost the same as the trained model.
 - Lowering the decision threshold from 0.5 to 0.1 raises recall (defaults caught) from 25% to 87%, at the cost of precision; the right threshold depends on the cost of each type of error.
+- Using all 12 features (with one-hot encoded collateral and sector, standardized) raises AUC only slightly, to **0.860**: credit score and debt-to-income carry most of the signal.
+
+### Model comparison: logistic regression vs tree-based models
+
+![ROC model comparison](figures/roc_model_comparison.png)
+
+| Model | Test AUC |
+|---|---|
+| Logistic regression (all features) | **0.860** |
+| Random forest (300 trees, `min_samples_leaf=20`) | 0.849 |
+| Decision tree (depth 3) | 0.795 |
+| Deep decision tree (no depth limit) | 0.618 |
+
+**Key findings (tree-based models):**
+
+- A single unrestricted tree **overfits**: train AUC = 1.00 but test AUC = 0.62 (19 levels, 415 leaves).
+- A random forest averages 300 trees and fixes most of the overfitting (test AUC 0.62 → 0.83); limiting leaf size raises it to 0.85.
+- Logistic regression is still slightly better: the default risk in this data changes smoothly with the features, which suits a linear model.
+- Both approaches agree on the main drivers of default: **credit score** and **debt-to-income**.
+
+### A depth-3 decision tree
+
+![Decision tree](figures/decision_tree_depth3.png)
+
+The riskiest group: credit score ≤ 476 and debt-to-income > 0.62 (83% default rate). The safest: credit score > 553, debt-to-income ≤ 0.73 and loan amount ≤ 9,688 (2.7% default rate).
 
 ## 📁 Project structure
 
@@ -42,10 +67,12 @@ A hands-on data science project analysing the financial health and risk of banks
 | `notebooks/03_visualization.ipynb` | Line, bar and scatter charts with matplotlib |
 | `notebooks/04_econometrics.ipynb` | OLS regression and fixed effects with statsmodels |
 | `notebooks/05_panel_models.ipynb` | Panel models (Pooled, FE, RE), Hausman test, clustered SE |
-| `notebooks/06_credit_risk_ml.ipynb` | Credit risk model: logistic regression, confusion matrix, thresholds, ROC and AUC |
+| `notebooks/06_credit_risk_ml.ipynb` | Credit risk model: logistic regression, confusion matrix, thresholds, ROC and AUC, one-hot encoding, scaling |
+| `notebooks/07_decision_tree_random_forest.ipynb` | Decision trees, overfitting, random forest, feature importance, model comparison |
 | `econometrics_review/` | Econometrics theory reviewed through Python simulations |
 | `figures/` | Saved charts |
 | `LEARNING_LOG.md` | What I learned in each lesson, including mistakes and bugs I caught |
+| `PYTHON_CHEATSHEET.md` | Personal quick reference of the commands used in this project (in Persian) |
 
 ## 🛠️ Tools
 
@@ -58,7 +85,8 @@ Python · pandas · NumPy · matplotlib · statsmodels · linearmodels · scikit
 - [x] Data visualization
 - [x] Econometrics with statsmodels and linearmodels (panel regression)
 - [x] Machine learning: credit risk model with logistic regression (ROC / AUC)
-- [ ] Machine learning: categorical features and tree-based models (Random Forest)
+- [x] Machine learning: categorical features and tree-based models (decision tree, random forest)
+- [ ] Machine learning: cross-validation, gradient boosting and model explanation (SHAP)
 - [ ] Interactive dashboard with Streamlit
 
 ## 👤 Author

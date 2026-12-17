@@ -103,7 +103,7 @@ import pandas as pd
 | ✅ `.round(n)` | گرد کردن (01) | |
 | ✅ `.astype(int)` | تغییر نوع داده (06) | True/False ← ۱ و ۰ |
 | 🔜 `df.rename(columns={"old": "new"})` | تغییر اسم ستون | |
-| 🔜 `df.drop(columns=["col"])` | حذف ستون | |
+| ✅ `df.drop(columns=["col"])` | حذف ستون (06) | حذف شناسه و ستون جواب از X |
 
 ### مرتب‌سازی و گروه‌بندی
 
@@ -116,7 +116,8 @@ import pandas as pd
 | ✅ `df.pivot(index=, columns=, values=)` | جدول بلند ← پهن (03) | هر بانک یه ستون برای نمودار |
 | 🔜 `pd.merge(df1, df2, on="key")` | ترکیب دو جدول (مثل VLOOKUP) | اضافه کردن نوع بانک از شیت دیگه |
 | 🔜 `pd.concat([df1, df2])` | چسبوندن جدول‌ها زیر هم | |
-| 🔜 `pd.get_dummies(df, columns=[...])` | ساختن متغیر دامی (one-hot) | متغیرهای متنی برای مدل |
+| ✅ `pd.get_dummies(df, columns=[...], drop_first=True)` | ساختن متغیر دامی (one-hot) (06) ⚠️ دسته‌ی **اول الفبا** مرجع می‌شه | متغیرهای متنی برای مدل |
+| ✅ `pd.Series(values, index=names)` | جفت کردن عددها با اسم‌ها (06, 07) | ضرایب یا اهمیت متغیرها |
 
 ### مقدارهای خالی (NaN)
 
@@ -175,7 +176,9 @@ import matplotlib.pyplot as plt
 | ✅ `plt.axhline(0)` / `plt.axvline(0)` | خط افقی / عمودی (03) | خط صفر |
 | ✅ `plt.savefig(path, dpi=150, bbox_inches="tight")` | ذخیره‌ی نمودار (03) ⚠️ **قبل از** `show()` | |
 | ✅ `plt.show()` | نمایش نمودار (03) | |
-| 🔜 `fig, ax = plt.subplots()` | ساختن چند نمودار کنار هم | |
+| ✅ `fig, ax = plt.subplots(figsize=(7, 6))` | ساختن بوم و محور (07) | چند منحنی روی **یه** نمودار |
+| ✅ `ax.set_title()` / `ax.legend()` / `ax.plot()` | دستور مستقیم به همون محور (07) | |
+| ✅ `plt.figure(figsize=(20, 8))` | بوم بزرگ (07) | کشیدن درخت تصمیم |
 | 🔜 `plt.grid(True)` | خطوط شبکه | |
 
 ---
@@ -243,6 +246,8 @@ model.fit(X_train, y_train)       # ۲. یادگیری از داده‌ی آمو
 model.predict(X_test)             # ۳. پیش‌بینی روی داده‌ی جدید
 ```
 
+⚠️ **قانون طلایی:** نمره‌ی مدل رو همیشه روی داده‌ی **آزمایش** بسنج. اگه AUC آموزش خیلی بیشتر از آزمایش بود، یعنی مدل **حفظ کرده** (overfitting).
+
 | دستور | چی کار می‌کنه | کجا به کار میاد |
 |---|---|---|
 | ✅ `train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)` | تقسیم آموزش و آزمون (06) | **همیشه، قبل از هر مدل** |
@@ -254,14 +259,17 @@ model.predict(X_test)             # ۳. پیش‌بینی روی داده‌ی �
 | ✅ `confusion_matrix(y_true, y_pred)` | ماتریس درهم‌ریختگی (06) | ردیف = واقعیت، ستون = پیش‌بینی |
 | ✅ `recall_score` / `precision_score` | Recall و Precision (06) | |
 | ✅ `roc_auc_score(y_true, y_prob)` | AUC (06) ⚠️ با **احتمال**، نه ۰ و ۱ | معیار استاندارد اعتبارسنجی |
-| ✅ `RocCurveDisplay.from_predictions(y_true, y_prob)` | منحنی ROC (06) | |
-| 🔜 `DecisionTreeClassifier()` | درخت تصمیم | |
-| 🔜 `RandomForestClassifier()` | جنگل تصادفی | |
+| ✅ `RocCurveDisplay.from_predictions(y_true, y_prob, name=..., ax=ax)` | منحنی ROC (06, 07) | `ax=ax` برای چند مدل روی یه نمودار |
+| ✅ `DecisionTreeClassifier(max_depth=3, random_state=42)` | درخت تصمیم (07) ⚠️ بدون `max_depth` **حفظ می‌کنه** | مدل قابل‌توضیح |
+| ✅ `plot_tree(tree, feature_names=X.columns, class_names=[...], filled=True)` | کشیدن درخت (07) | |
+| ✅ `.get_depth()` / `.get_n_leaves()` | عمق و تعداد برگ درخت (07) | |
+| ✅ `RandomForestClassifier(n_estimators=300, min_samples_leaf=20, random_state=42, n_jobs=-1)` | جنگل تصادفی (07) | معمولاً قوی‌تر از یه درخت |
 | 🔜 `OneHotEncoder()` | تبدیل متغیر متنی به دامی | |
-| 🔜 `StandardScaler()` | استانداردسازی متغیرها | |
+| ✅ `StandardScaler()` + `.fit(X_train)` + `.transform(X)` | استانداردسازی (06, 07) ⚠️ `fit` **فقط روی آموزش** | رگرسیون لجستیک، نه درخت |
+| ✅ `model.coef_[0]` | ضرایب مدل خطی (06) | با داده‌ی استاندارد قابل مقایسه‌ان |
 | 🔜 `Pipeline([...])` | زنجیره کردن پیش‌پردازش و مدل | |
 | 🔜 `cross_val_score(model, X, y, cv=5)` | اعتبارسنجی متقاطع | ارزیابی پایدارتر |
-| 🔜 `model.feature_importances_` | اهمیت متغیرها (درخت‌ها) | |
+| ✅ `model.feature_importances_` | اهمیت متغیرها در درخت و جنگل (07) ⚠️ **جهت** نداره | |
 
 ---
 
