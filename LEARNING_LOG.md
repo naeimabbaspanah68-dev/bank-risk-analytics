@@ -112,6 +112,28 @@ A record of what I learned while building this project — concepts, mistakes, a
 - Assigned the test data to `X_train_sc` → `ValueError: inconsistent numbers of samples: [1250, 3750]`.
 - A forgotten `savefig` line was caught by checking the changed files before committing.
 
+
+## Lesson 9 — Cross-validation and gradient boosting (`08_cross_validation_boosting.ipynb`)
+
+**Learned:** stratified 5-fold cross-validation (`StratifiedKFold`, `cross_val_score`), pipelines (`make_pipeline`) to keep scaling inside each fold, gradient boosting (`GradientBoostingClassifier`: `n_estimators`, `learning_rate`, `max_depth`), building a results table from a dictionary, and keeping the test set untouched for the final exam.
+
+**Results:**
+
+| Model | CV mean AUC | CV std | Test AUC |
+|---|---|---|---|
+| Logistic regression | 0.869 | 0.016 | 0.860 |
+| Gradient boosting (tuned) | 0.857 | 0.016 | 0.859 |
+| Random forest | 0.851 | 0.020 | 0.849 |
+
+**Key insights:**
+
+- A single split is one exam: the same model scored between 0.844 and 0.894 depending on the fold.
+- The gap between logistic regression and the forest on one split (0.011) was smaller than the fold-to-fold noise (std 0.016); comparing fold by fold showed logistic regression winning **5 out of 5** (the idea of a paired test).
+- Both models moved up and down together across folds: some folds are simply harder.
+- Boosting builds small trees one after another, each correcting the errors of the previous ones; random forest builds large trees independently and averages them.
+- Shallower trees and a smaller learning rate improved boosting (0.851 → 0.857), but it still did not beat logistic regression on this smooth, near-linear data.
+- Tuning many settings on the same folds can make results look better by luck; that is why the test set stays untouched until the end.
+
 ---
 
 ## 🐞 Error types I have learned to read
@@ -139,5 +161,6 @@ A record of what I learned while building this project — concepts, mistakes, a
 - [ ] Full econometrics review (theory and math) — `econometrics_review/`
 - [x] Machine learning: credit risk model with scikit-learn
 - [x] Tree-based models: decision tree and random forest
-- [ ] Cross-validation, gradient boosting (XGBoost / LightGBM) and SHAP
+- [x] Cross-validation and gradient boosting
+- [ ] Model explanation with SHAP
 - [ ] Interactive dashboard with Streamlit

@@ -50,6 +50,23 @@ A hands-on data science project analysing the financial health and risk of banks
 - Logistic regression is still slightly better: the default risk in this data changes smoothly with the features, which suits a linear model.
 - Both approaches agree on the main drivers of default: **credit score** and **debt-to-income**.
 
+### Cross-validation and gradient boosting
+
+![CV vs test AUC](figures/cv_vs_test_auc.png)
+
+| Model | CV mean AUC (5 folds) | CV std | Test AUC |
+|---|---|---|---|
+| Logistic regression (scaled, in a pipeline) | **0.869** | 0.016 | **0.860** |
+| Gradient boosting (200 trees, learning rate 0.05, depth 2) | 0.857 | 0.016 | 0.859 |
+| Random forest (300 trees, `min_samples_leaf=20`) | 0.851 | 0.020 | 0.849 |
+
+**Key findings (cross-validation):**
+
+- One train/test split can mislead: the same model's AUC ranged from 0.844 to 0.894 across five folds.
+- Logistic regression beat both tree ensembles in **all five folds**, so its lead is not due to a lucky split.
+- On the single test set, gradient boosting and logistic regression look almost equal (0.859 vs 0.860); cross-validation separates them more clearly.
+- Scaling sits inside a scikit-learn `Pipeline`, so it is refitted on each training fold and never sees the validation fold.
+
 ### A depth-3 decision tree
 
 ![Decision tree](figures/decision_tree_depth3.png)
@@ -69,6 +86,7 @@ The riskiest group: credit score ≤ 476 and debt-to-income > 0.62 (83% default 
 | `notebooks/05_panel_models.ipynb` | Panel models (Pooled, FE, RE), Hausman test, clustered SE |
 | `notebooks/06_credit_risk_ml.ipynb` | Credit risk model: logistic regression, confusion matrix, thresholds, ROC and AUC, one-hot encoding, scaling |
 | `notebooks/07_decision_tree_random_forest.ipynb` | Decision trees, overfitting, random forest, feature importance, model comparison |
+| `notebooks/08_cross_validation_boosting.ipynb` | Stratified k-fold cross-validation, pipelines, gradient boosting, final model comparison |
 | `econometrics_review/` | Econometrics theory reviewed through Python simulations |
 | `figures/` | Saved charts |
 | `LEARNING_LOG.md` | What I learned in each lesson, including mistakes and bugs I caught |
@@ -86,7 +104,8 @@ Python · pandas · NumPy · matplotlib · statsmodels · linearmodels · scikit
 - [x] Econometrics with statsmodels and linearmodels (panel regression)
 - [x] Machine learning: credit risk model with logistic regression (ROC / AUC)
 - [x] Machine learning: categorical features and tree-based models (decision tree, random forest)
-- [ ] Machine learning: cross-validation, gradient boosting and model explanation (SHAP)
+- [x] Machine learning: cross-validation and gradient boosting
+- [ ] Machine learning: model explanation (SHAP)
 - [ ] Interactive dashboard with Streamlit
 
 ## 👤 Author
