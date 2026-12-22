@@ -174,6 +174,8 @@ import matplotlib.pyplot as plt
 | ✅ `plt.title()` / `plt.xlabel()` / `plt.ylabel()` | عنوان و برچسب محورها (03) | |
 | ✅ `plt.legend()` | راهنمای نمودار (03) | |
 | ✅ `plt.axhline(0)` / `plt.axvline(0)` | خط افقی / عمودی (03) | خط صفر |
+| ✅ `plt.ylim(0.8, 0.9)` | محدوده‌ی محور عمودی (08) | دیده شدن تفاوت‌های کوچیک |
+| ✅ `rot=0` | چرخش برچسب‌های محور افقی (08) | اسم‌های صاف زیر میله‌ها |
 | ✅ `plt.savefig(path, dpi=150, bbox_inches="tight")` | ذخیره‌ی نمودار (03) ⚠️ **قبل از** `show()` | |
 | ✅ `plt.show()` | نمایش نمودار (03) | |
 | ✅ `fig, ax = plt.subplots(figsize=(7, 6))` | ساختن بوم و محور (07) | چند منحنی روی **یه** نمودار |
@@ -267,8 +269,11 @@ model.predict(X_test)             # ۳. پیش‌بینی روی داده‌ی �
 | 🔜 `OneHotEncoder()` | تبدیل متغیر متنی به دامی | |
 | ✅ `StandardScaler()` + `.fit(X_train)` + `.transform(X)` | استانداردسازی (06, 07) ⚠️ `fit` **فقط روی آموزش** | رگرسیون لجستیک، نه درخت |
 | ✅ `model.coef_[0]` | ضرایب مدل خطی (06) | با داده‌ی استاندارد قابل مقایسه‌ان |
-| 🔜 `Pipeline([...])` | زنجیره کردن پیش‌پردازش و مدل | |
-| 🔜 `cross_val_score(model, X, y, cv=5)` | اعتبارسنجی متقاطع | ارزیابی پایدارتر |
+| ✅ `make_pipeline(StandardScaler(), LogisticRegression())` | خط تولید: مقیاس‌بندی + مدل (08) | جلوگیری از **نشت داده** توی اعتبارسنجی متقاطع |
+| ✅ `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)` | قانون تقسیم به ۵ تکه‌ی طبقه‌بندی‌شده (08) | همون `cv` برای همه‌ی مدل‌ها = مقایسه‌ی منصفانه |
+| ✅ `cross_val_score(model, X_train, y_train, cv=cv, scoring="roc_auc")` | اعتبارسنجی متقاطع (08) ⚠️ پیش‌فرضش Accuracy هست، `scoring` بده | ارزیابی پایدارتر |
+| ✅ `scores.mean()` / `scores.std()` | میانگین و پراکندگی AUCها (08) | پراکندگی کم = مدل پایدار |
+| ✅ `GradientBoostingClassifier(n_estimators=200, learning_rate=0.05, max_depth=2)` | گرادیان بوستینگ (08) | درخت‌های کوچیک پشت سر هم |
 | ✅ `model.feature_importances_` | اهمیت متغیرها در درخت و جنگل (07) ⚠️ **جهت** نداره | |
 
 ---
