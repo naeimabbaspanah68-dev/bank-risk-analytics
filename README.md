@@ -67,6 +67,23 @@ A hands-on data science project analysing the financial health and risk of banks
 - On the single test set, gradient boosting and logistic regression look almost equal (0.859 vs 0.860); cross-validation separates them more clearly.
 - Scaling sits inside a scikit-learn `Pipeline`, so it is refitted on each training fold and never sees the validation fold.
 
+### Explaining the model with SHAP
+
+![SHAP beeswarm](figures/shap_beeswarm.png)
+
+Each dot is one test loan. Red means a high value of the feature, blue a low value; dots to the right of zero raise the predicted default risk.
+
+**Why was loan 3409 flagged?** The model gives it a 93.6% default probability, and it did default.
+
+![SHAP waterfall for loan 3409](figures/shap_waterfall_loan_3409.png)
+
+**Key findings (SHAP, logistic regression, log-odds scale):**
+
+- **Debt-to-income** and **credit score** drive the model almost equally (mean |SHAP| 1.08 and 1.07); collateral comes third (0.36).
+- All directions match banking intuition: higher debt raises risk; a higher credit score, collateral and longer employment lower it.
+- For loan 3409, a credit score of 300 (the lowest in the data) adds 4.76 to the log-odds. With an average score, its predicted default probability would be about 11%.
+- SHAP explains the model's prediction, not the true cause of default.
+
 ### A depth-3 decision tree
 
 ![Decision tree](figures/decision_tree_depth3.png)
@@ -87,6 +104,7 @@ The riskiest group: credit score ≤ 476 and debt-to-income > 0.62 (83% default 
 | `notebooks/06_credit_risk_ml.ipynb` | Credit risk model: logistic regression, confusion matrix, thresholds, ROC and AUC, one-hot encoding, scaling |
 | `notebooks/07_decision_tree_random_forest.ipynb` | Decision trees, overfitting, random forest, feature importance, model comparison |
 | `notebooks/08_cross_validation_boosting.ipynb` | Stratified k-fold cross-validation, pipelines, gradient boosting, final model comparison |
+| `notebooks/09_shap_explainability.ipynb` | Model explanation with SHAP: base value, waterfall for one loan, beeswarm for all loans, comparison with coefficients |
 | `econometrics_review/` | Econometrics theory reviewed through Python simulations |
 | `figures/` | Saved charts |
 | `LEARNING_LOG.md` | What I learned in each lesson, including mistakes and bugs I caught |
@@ -94,7 +112,7 @@ The riskiest group: credit score ≤ 476 and debt-to-income > 0.62 (83% default 
 
 ## 🛠️ Tools
 
-Python · pandas · NumPy · matplotlib · statsmodels · linearmodels · scikit-learn · Jupyter · Git & GitHub
+Python · pandas · NumPy · matplotlib · statsmodels · linearmodels · scikit-learn · SHAP · Jupyter · Git & GitHub
 
 ## 🗺️ Roadmap
 
@@ -105,7 +123,7 @@ Python · pandas · NumPy · matplotlib · statsmodels · linearmodels · scikit
 - [x] Machine learning: credit risk model with logistic regression (ROC / AUC)
 - [x] Machine learning: categorical features and tree-based models (decision tree, random forest)
 - [x] Machine learning: cross-validation and gradient boosting
-- [ ] Machine learning: model explanation (SHAP)
+- [x] Machine learning: model explanation (SHAP)
 - [ ] Interactive dashboard with Streamlit
 
 ## 👤 Author

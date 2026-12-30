@@ -90,7 +90,8 @@ import pandas as pd
 | ✅ `df[df["col"] > x]` | فیلتر با شرط (01) | بانک‌های زیان‌ده |
 | 🔜 `df[(cond1) & (cond2)]` | دو شرط با هم («و») | زیان‌ده **و** سال ۱۴۰۲ |
 | 🔜 `df[(cond1) \| (cond2)]` | یکی از دو شرط («یا») | |
-| 🔜 `df.loc[row, col]` | انتخاب با **اسم** ردیف و ستون | |
+| ✅ `df.loc[row, col]` | انتخاب با **اسم** ردیف و ستون (09) | مشخصات یه وام: `loans.loc[3408]` |
+| ✅ `df.index.get_loc(name)` | این ردیف **چندمه**؟ (09) | پیدا کردن یه وام بعد از بُر خوردن داده |
 | 🔜 `df.iloc[i, j]` | انتخاب با **شماره** ردیف و ستون | |
 | ✅ `df.set_index(["a", "b"])` | تعیین ستون(ها) به‌عنوان index (03, 05) | ساختن پنل (بانک، سال) |
 | 🔜 `df.reset_index()` | برگردوندن index به ستون معمولی | |
@@ -276,6 +277,23 @@ model.predict(X_test)             # ۳. پیش‌بینی روی داده‌ی �
 | ✅ `GradientBoostingClassifier(n_estimators=200, learning_rate=0.05, max_depth=2)` | گرادیان بوستینگ (08) | درخت‌های کوچیک پشت سر هم |
 | ✅ `model.feature_importances_` | اهمیت متغیرها در درخت و جنگل (07) ⚠️ **جهت** نداره | |
 
+### SHAP — توضیح مدل (09)
+
+```python
+import shap
+```
+
+| دستور | چی کار می‌کنه | کجا به کار میاد |
+|---|---|---|
+| ✅ `shap.maskers.Independent(X_train_sc, max_samples=3750)` | داده‌ی مرجع (09) ⚠️ پیش‌فرضش فقط **۱۰۰** ردیفه | حساب کردن مقدار پایه |
+| ✅ `shap.LinearExplainer(model, background, feature_names=X.columns)` | توضیح‌دهنده‌ی مدل خطی (09) | رگرسیون لجستیک |
+| ✅ `shap_values = explainer(X_test_sc)` | سهم هر متغیر در هر وام (09) | واحدش **log-odds** هست، نه درصد |
+| ✅ `explainer.expected_value` | مقدار پایه (09) | با داده‌ی استاندارد = عرض از مبدأ |
+| ✅ `shap.plots.waterfall(shap_values[i])` | توضیح **یه** وام (09) | «چرا رد شدم؟» |
+| ✅ `shap.plots.beeswarm(shap_values)` | **همه‌ی** وام‌ها (09) ⚠️ قرمز = مقدار زیاد متغیر | مدل در کل به چی حساسه؟ |
+| ✅ `abs(shap_values.values).mean(axis=0)` | اهمیت هر متغیر (09) | مقایسه با ضرایب |
+| ✅ `show=False` | نمودار رو نشون نده (09) | قبل از `plt.savefig` |
+
 ---
 
 ## 9. os — فایل و پوشه
@@ -319,7 +337,7 @@ import os
 | `git add .` | آماده کردن همه‌ی تغییرات |
 | `git commit -m "message"` | ثبت یه «عکس» از پروژه |
 | `git push` | فرستادن به GitHub |
-| 🔜 `git pull` | گرفتن تغییرات از GitHub |
+| ✅ `git pull` | گرفتن تغییرات از GitHub |
 | 🔜 `git log --oneline` | تاریخچه‌ی commit‌ها |
 | `git config --global user.name / user.email` | معرفی خودت به Git (یه بار) |
 

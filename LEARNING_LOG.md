@@ -134,6 +134,28 @@ A record of what I learned while building this project — concepts, mistakes, a
 - Shallower trees and a smaller learning rate improved boosting (0.851 → 0.857), but it still did not beat logistic regression on this smooth, near-linear data.
 - Tuning many settings on the same folds can make results look better by luck; that is why the test set stays untouched until the end.
 
+## Lesson 10 — Explaining the model with SHAP (`09_shap_explainability.ipynb`)
+
+**Learned:** SHAP values (the contribution of each feature to one prediction), `shap.LinearExplainer`, background data (`shap.maskers.Independent`), base value, waterfall plot (one loan), beeswarm plot (all loans), mean absolute SHAP as an importance measure, `axis=0`, finding a row with `index.get_loc`.
+
+**Results:** base value = -2.92, exactly equal to the model's intercept. Loan 3409: predicted default probability 0.936; credit score +4.76, debt-to-income +1.24, collateral -0.31 (log-odds).
+
+**Key insights:**
+
+- Base value + sum of the SHAP values = the model's score for that loan. Contributions are in log-odds, not in percentage points.
+- With standardized features, the base value equals the intercept, because every feature mean is zero.
+- The score of the average loan (about 5% probability) is not the average default rate (about 13%): the logistic transformation is not linear.
+- The main reason for one loan is not always the main driver of the whole model: credit score dominated loan 3409, while debt-to-income ranks first overall by a tiny margin.
+- Coefficients measure the effect of one standard deviation; mean |SHAP| also reflects how the data are spread.
+- SHAP explains the model, not causality.
+
+**Watch out:**
+
+- Colours mean different things: in a waterfall, red raises the risk; in a beeswarm, red is a high feature value.
+- By default SHAP samples only 100 background rows; `max_samples=3750` uses all of the training data.
+- SHAP plots call `show()` themselves; use `show=False` before `savefig()`.
+- `loan_id` starts at 1 but the pandas index starts at 0, so loan 3409 is row 3408.
+
 ---
 
 ## 🐞 Error types I have learned to read
@@ -162,5 +184,5 @@ A record of what I learned while building this project — concepts, mistakes, a
 - [x] Machine learning: credit risk model with scikit-learn
 - [x] Tree-based models: decision tree and random forest
 - [x] Cross-validation and gradient boosting
-- [ ] Model explanation with SHAP
+- [x] Model explanation with SHAP
 - [ ] Interactive dashboard with Streamlit
