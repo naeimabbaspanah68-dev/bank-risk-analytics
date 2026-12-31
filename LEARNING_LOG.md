@@ -156,6 +156,26 @@ A record of what I learned while building this project — concepts, mistakes, a
 - SHAP plots call `show()` themselves; use `show=False` before `savefig()`.
 - `loan_id` starts at 1 but the pandas index starts at 0, so loan 3409 is row 3408.
 
+## Lesson 11 — Interactive dashboard with Streamlit (`app.py`)
+
+**Learned:** building a web page in pure Python (`st.title`, `st.write`, `st.metric`, `st.columns`, `st.caption`), collecting inputs (`slider`, `number_input`, `selectbox`), caching a model with `@st.cache_resource`, showing a matplotlib figure with `st.pyplot`, `if` / `elif` / `else`, and `requirements.txt`.
+
+**Result:** a dashboard that returns the default probability, a risk level and a SHAP explanation for any customer. With the same model, an average customer scores 3.9%; lowering only the credit score to 500 gives 19.5%, and to 400 gives 51.6%.
+
+**Key insights:**
+
+- Streamlit reruns the whole file after every change, so the model is trained once inside a cached function.
+- A new customer must have exactly the same 12 columns, in the same order, as the training data (`reindex`).
+- **Silent bug to avoid:** `get_dummies(..., drop_first=True)` on a single row drops the only category, so a customer with collateral would be scored as having none.
+- The new customer is only transformed with the scaler; it is never used to fit it.
+- Input ranges follow the training data, so the model is not asked about customers it has never seen.
+
+**Mistakes I made:**
+
+- Created `app.py` inside `notebooks/` instead of the main folder.
+- Indented three lines inside the function by 8 spaces instead of 4 → `IndentationError`.
+- Returned five values from the function but received only four (caught before running) → would be `ValueError: too many values to unpack`.
+
 ---
 
 ## 🐞 Error types I have learned to read
@@ -172,6 +192,7 @@ A record of what I learned while building this project — concepts, mistakes, a
 | `ModuleNotFoundError` | library not found | wrong name or not installed |
 | `TypeError: 'module' object is not callable` | called a library instead of one of its functions | `plt("...")` instead of `plt.title("...")` |
 | `ValueError: inconsistent numbers of samples` | X and y have different row counts | train and test data mixed up |
+| `ValueError: too many values to unpack` | a function returned more values than I received | forgot to add the new name on the left of `=` |
 | `ConvergenceWarning` (warning, not error) | model did not finish optimising | unscaled features |
 
 **Reading tracebacks:** look at the first arrow in *my* code and the last line of the message.
@@ -185,4 +206,4 @@ A record of what I learned while building this project — concepts, mistakes, a
 - [x] Tree-based models: decision tree and random forest
 - [x] Cross-validation and gradient boosting
 - [x] Model explanation with SHAP
-- [ ] Interactive dashboard with Streamlit
+- [x] Interactive dashboard with Streamlit

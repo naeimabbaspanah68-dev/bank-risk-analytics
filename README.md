@@ -4,6 +4,23 @@ A hands-on data science project analysing the financial health and risk of banks
 
 > ⚠️ All datasets in this repository are **synthetic** and created for learning purposes only. They mimic the structure of real bank data: a bank panel (8 banks × 7 years) and a loan-level dataset (5,000 loans).
 
+## 🖥️ Interactive dashboard
+
+![Loan default risk dashboard](figures/dashboard.png)
+
+Enter a customer's details and the dashboard shows the default probability, a risk level and a SHAP chart that explains the score. It uses the logistic regression model from this project (test AUC 0.86).
+
+**Run it on your computer:**
+
+```bash
+git clone https://github.com/naeimabbaspanah68-dev/bank-risk-analytics.git
+cd bank-risk-analytics
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Risk levels: low below 10%, medium from 10% to 50%, high from 50%. These cut-offs are illustrative; in a real bank they would depend on the cost of each type of error.
+
 ## 📊 Sample results
 
 ### Return on assets by bank
@@ -94,6 +111,8 @@ The riskiest group: credit score ≤ 476 and debt-to-income > 0.62 (83% default 
 
 | Folder / file | Description |
 |---|---|
+| `app.py` | Interactive dashboard built with Streamlit |
+| `requirements.txt` | Libraries needed to run the dashboard |
 | `data/` | Bank panel dataset (Excel) and loan-level dataset (CSV) |
 | `notebooks/00_python_review.ipynb` | Python basics: lists, dictionaries, functions, loops |
 | `notebooks/01_pandas_basics.ipynb` | DataFrames, filtering, sorting, new columns |
@@ -112,7 +131,7 @@ The riskiest group: credit score ≤ 476 and debt-to-income > 0.62 (83% default 
 
 ## 🛠️ Tools
 
-Python · pandas · NumPy · matplotlib · statsmodels · linearmodels · scikit-learn · SHAP · Jupyter · Git & GitHub
+Python · pandas · NumPy · matplotlib · statsmodels · linearmodels · scikit-learn · SHAP · Streamlit · Jupyter · Git & GitHub
 
 ## 🗺️ Roadmap
 
@@ -124,7 +143,7 @@ Python · pandas · NumPy · matplotlib · statsmodels · linearmodels · scikit
 - [x] Machine learning: categorical features and tree-based models (decision tree, random forest)
 - [x] Machine learning: cross-validation and gradient boosting
 - [x] Machine learning: model explanation (SHAP)
-- [ ] Interactive dashboard with Streamlit
+- [x] Interactive dashboard with Streamlit
 
 ## 👤 Author
 

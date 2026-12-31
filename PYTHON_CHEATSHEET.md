@@ -22,6 +22,7 @@
 9. [os — فایل و پوشه](#9-os--فایل-و-پوشه)
 10. [Jupyter و VS Code](#10-jupyter-و-vs-code)
 11. [Git](#11-git)
+12. [Streamlit — داشبورد](#12-streamlit--داشبورد)
 
 ---
 
@@ -39,6 +40,7 @@
 | ✅ `def` / `return` | تعریف تابع (00) | `def roa(ni, a): return ni / a` |
 | ✅ `for ... in ...:` | حلقه روی اعضا (00) | `for b in banks:` |
 | ✅ `if / else` | شرط (00) | `if r < 0:` |
+| ✅ `elif` | «وگرنه اگه»، شرط بعدی (app) | `elif p < 0.5:` |
 | ✅ `print()` | چاپ (00) | `print("ROA:", r)` |
 | ✅ `round(x, n)` | گرد کردن تا n رقم (00) | `round(0.08666, 4)` |
 | ✅ `f"...{x}..."` | متن قالب‌دار (05) | `f"AUC = {auc:.3f}"` |
@@ -342,3 +344,30 @@ import os
 | `git config --global user.name / user.email` | معرفی خودت به Git (یه بار) |
 
 **ترفند ترمینال:** کلید `↑` دستورهای قبلی رو برمی‌گردونه.
+
+---
+
+## 12. Streamlit — داشبورد
+
+```python
+import streamlit as st
+```
+
+**اجرا (توی Anaconda Prompt، از پوشه‌ی اصلی پروژه):** `streamlit run app.py` · **خاموش کردن:** `Ctrl + C`
+
+| دستور | چی کار می‌کنه | کجا به کار میاد |
+|---|---|---|
+| ✅ `st.set_page_config(page_title=, page_icon=)` | اسم و آیکون تب مرورگر | اول فایل |
+| ✅ `st.title()` / `st.subheader()` | تیتر بزرگ / تیتر کوچیک | |
+| ✅ `st.write()` / `st.caption()` | متن معمولی / متن ریز | |
+| ✅ `st.metric("label", value)` | کارت عدد | احتمال نکول، AUC |
+| ✅ `left, right = st.columns(2)` | دو ستون کنار هم | `left.metric(...)` |
+| ✅ `st.sidebar.slider("label", min, max, start, step=10)` | دستگیره‌ی کشیدنی | سن، امتیاز |
+| ✅ `st.sidebar.number_input("label", min, max, start)` | کادر عدد ⚠️ همه اعشاری یا همه صحیح | درآمد، مبلغ وام |
+| ✅ `st.sidebar.selectbox("label", [...], index=0)` | لیست کشویی | وثیقه، بخش |
+| ✅ `st.success()` / `st.warning()` / `st.error()` | کادر سبز / زرد / قرمز | چراغ ریسک |
+| ✅ `st.pyplot(fig)` | نمایش نمودار matplotlib | به جای `plt.show()` |
+| ✅ `@st.cache_resource` | تابع رو یه بار اجرا کن و نتیجه رو نگه دار | آموزش مدل |
+| ✅ `df.reindex(columns=X_train.columns, fill_value=0)` | هم‌شکل کردن با ستون‌های آموزش | مشتری جدید ⚠️ بدون `drop_first` |
+
+**`requirements.txt`:** لیست کتابخونه‌های پروژه · نصب همه با هم: `pip install -r requirements.txt`
